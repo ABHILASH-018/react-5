@@ -1,40 +1,82 @@
-import { NavLink } from "react-router-dom";
+// Navbar.jsx
+// I'm using NavLink here instead of regular Link because NavLink gives me
+// the "isActive" prop automatically - that way I can style the active link differently
+// without tracking state manually. Took me a while to figure this out!
 
-const linkClass = ({ isActive }) =>
-  `px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
-    isActive
-      ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/30"
-      : "text-slate-300 hover:text-white hover:bg-slate-800"
-  }`;
+import { NavLink } from "react-router-dom";
 
 export default function Navbar() {
   return (
-    <header className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-      <nav className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-fuchsia-500 flex items-center justify-center font-bold text-white">
-            R
-          </div>
-          <span className="text-white font-semibold text-lg tracking-tight">
-            RouteApp
-          </span>
-        </div>
+    // sticky so the navbar stays at the top when you scroll down
+    <nav style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 24px", backgroundColor: "#1e1b4b", position: "sticky", top: 0, zIndex: 100 }}>
+      
+      {/* app name / logo area */}
+      <div style={{ color: "white", fontWeight: "bold", fontSize: "18px" }}>
+        MyRouterApp
+      </div>
 
-        <div className="flex items-center gap-1 sm:gap-2">
-          <NavLink to="/" end className={linkClass}>
-            Home
-          </NavLink>
-          <NavLink to="/dashboard" className={linkClass}>
-            Dashboard
-          </NavLink>
-          <NavLink to="/login" className={linkClass}>
-            Login
-          </NavLink>
-          <NavLink to="/signup" className={linkClass}>
-            Signup
-          </NavLink>
-        </div>
-      </nav>
-    </header>
+      {/* nav links */}
+      <div style={{ display: "flex", gap: "12px" }}>
+        
+        {/* "end" prop on Home link is important! without it, "/" matches every route */}
+        <NavLink
+          to="/"
+          end
+          style={({ isActive }) => ({
+            color: isActive ? "#a5b4fc" : "#cbd5e1",
+            textDecoration: "none",
+            padding: "6px 14px",
+            borderRadius: "6px",
+            backgroundColor: isActive ? "#312e81" : "transparent",
+            fontWeight: isActive ? "600" : "400",
+          })}
+        >
+          Home
+        </NavLink>
+
+        <NavLink
+          to="/dashboard"
+          style={({ isActive }) => ({
+            color: isActive ? "#a5b4fc" : "#cbd5e1",
+            textDecoration: "none",
+            padding: "6px 14px",
+            borderRadius: "6px",
+            backgroundColor: isActive ? "#312e81" : "transparent",
+            fontWeight: isActive ? "600" : "400",
+          })}
+        >
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/login"
+          style={({ isActive }) => ({
+            color: isActive ? "#a5b4fc" : "#cbd5e1",
+            textDecoration: "none",
+            padding: "6px 14px",
+            borderRadius: "6px",
+            backgroundColor: isActive ? "#312e81" : "transparent",
+            fontWeight: isActive ? "600" : "400",
+          })}
+        >
+          Login
+        </NavLink>
+
+        <NavLink
+          to="/signup"
+          style={({ isActive }) => ({
+            color: isActive ? "#a5b4fc" : "#cbd5e1",
+            textDecoration: "none",
+            padding: "6px 14px",
+            borderRadius: "6px",
+            backgroundColor: isActive ? "#312e81" : "transparent",
+            fontWeight: isActive ? "600" : "400",
+          })}
+        >
+          Signup
+        </NavLink>
+
+      </div>
+    </nav>
   );
 }

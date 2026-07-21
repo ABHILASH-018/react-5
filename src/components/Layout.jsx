@@ -1,14 +1,26 @@
+// Layout.jsx
+// This component wraps every page - it holds the Navbar and a footer
+// so I don't have to copy-paste them into every single page component.
+// The "children" prop is how React passes whatever is nested inside <Layout>...</Layout>
+// I learned about this from the React docs - it's basically a slot for page content.
+
 import Navbar from "./Navbar";
 
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col">
+    <div style={{ minHeight: "100vh", backgroundColor: "#0f0e2a", color: "white", display: "flex", flexDirection: "column" }}>
+      
+      {/* Navbar stays at top on every page */}
       <Navbar />
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 py-10">
+
+      {/* this is where the page content goes - Home, Dashboard, etc */}
+      <main style={{ flex: 1, maxWidth: "900px", margin: "0 auto", width: "100%", padding: "30px 20px" }}>
         {children}
       </main>
-      <footer className="text-center text-slate-500 text-xs py-6 border-t border-slate-800">
-        Built with React Router DOM · Tailwind CSS · Vite
+
+      {/* simple footer */}
+      <footer style={{ textAlign: "center", padding: "16px", color: "#64748b", fontSize: "13px", borderTop: "1px solid #1e293b" }}>
+        React Router DOM practice project — Task 27
       </footer>
     </div>
   );

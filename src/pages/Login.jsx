@@ -1,68 +1,113 @@
+// Login.jsx
+// This form uses useState to track what the user is typing in each field
+// e.target.name matches the "name" attribute on the input, which lets me
+// update the right field with one handleChange function instead of writing
+// a separate function for email and another for password
+
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function Login() {
-  const [form, setForm] = useState({ email: "", password: "" });
+  // storing form data in one object - both fields together
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleChange = (e) =>
-    setForm({ ...form, [e.target.name]: e.target.value });
-
-  const handleSubmit = (e) => {
+  // when form submits, prevent default browser behavior (page reload)
+  function handleSubmit(e) {
     e.preventDefault();
-    alert(`Login attempted for ${form.email}`);
+    // not doing real auth - just showing it works
+    alert("Login submitted! Email: " + email);
+  }
+
+  const inputStyle = {
+    width: "100%",
+    padding: "10px 12px",
+    backgroundColor: "#0f0e2a",
+    border: "1px solid #334155",
+    borderRadius: "8px",
+    color: "white",
+    fontSize: "14px",
+    boxSizing: "border-box",
+    marginTop: "6px",
+    outline: "none",
+  };
+
+  const labelStyle = {
+    color: "#cbd5e1",
+    fontSize: "14px",
+    display: "block",
   };
 
   return (
-    <section className="flex justify-center py-10">
-      <div className="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900/60 p-8">
-        <h1 className="text-2xl font-bold text-center">Welcome back</h1>
-        <p className="text-slate-400 text-sm text-center mt-1">
-          Log in to continue to your dashboard
+    <div style={{ display: "flex", justifyContent: "center", paddingTop: "40px" }}>
+      <div
+        style={{
+          backgroundColor: "#1e1b4b",
+          padding: "32px",
+          borderRadius: "14px",
+          width: "100%",
+          maxWidth: "380px",
+          border: "1px solid #312e81",
+        }}
+      >
+        <h1 style={{ textAlign: "center", color: "white", marginBottom: "6px" }}>Log In</h1>
+        <p style={{ textAlign: "center", color: "#94a3b8", fontSize: "14px", marginBottom: "24px" }}>
+          Welcome back!
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label className="block text-sm text-slate-300 mb-1">Email</label>
+        <form onSubmit={handleSubmit}>
+          {/* email field */}
+          <div style={{ marginBottom: "16px" }}>
+            <label style={labelStyle}>Email</label>
             <input
               type="email"
-              name="email"
               required
-              value={form.email}
-              onChange={handleChange}
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              style={inputStyle}
             />
           </div>
-          <div>
-            <label className="block text-sm text-slate-300 mb-1">
-              Password
-            </label>
+
+          {/* password field */}
+          <div style={{ marginBottom: "20px" }}>
+            <label style={labelStyle}>Password</label>
             <input
               type="password"
-              name="password"
               required
-              value={form.password}
-              onChange={handleChange}
-              placeholder="••••••••"
-              className="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter password"
+              style={inputStyle}
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-indigo-600 hover:bg-indigo-500 py-2.5 text-sm font-medium transition-colors"
+            style={{
+              width: "100%",
+              padding: "11px",
+              backgroundColor: "#4f46e5",
+              color: "white",
+              border: "none",
+              borderRadius: "8px",
+              fontWeight: "600",
+              fontSize: "15px",
+              cursor: "pointer",
+            }}
           >
             Log In
           </button>
         </form>
 
-        <p className="text-center text-sm text-slate-400 mt-6">
+        <p style={{ textAlign: "center", color: "#94a3b8", fontSize: "14px", marginTop: "20px" }}>
           Don't have an account?{" "}
-          <Link to="/signup" className="text-indigo-400 hover:underline">
+          {/* Link navigates to signup without reload */}
+          <Link to="/signup" style={{ color: "#818cf8", textDecoration: "underline" }}>
             Sign up
           </Link>
         </p>
       </div>
-    </section>
+    </div>
   );
 }

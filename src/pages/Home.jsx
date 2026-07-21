@@ -1,53 +1,79 @@
+// Home.jsx
+// This is the landing page - first route, path="/"
+// I'm using Link from react-router-dom to navigate without a full page reload
+// that's the whole point of client-side routing!
+
 import { Link } from "react-router-dom";
 
 export default function Home() {
   return (
-    <section className="flex flex-col items-center text-center gap-6 py-16">
-      <span className="px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-300 border border-indigo-500/30">
-        Task 27 · React Router DOM
-      </span>
-      <h1 className="text-4xl sm:text-5xl font-bold tracking-tight max-w-2xl">
-        Navigate your app with{" "}
-        <span className="bg-gradient-to-r from-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">
-          zero page reloads
-        </span>
+    <div style={{ textAlign: "center", paddingTop: "40px" }}>
+      
+      <h1 style={{ fontSize: "36px", color: "white", marginBottom: "12px" }}>
+        Welcome to MyRouterApp 👋
       </h1>
-      <p className="text-slate-400 max-w-xl">
-        This is the Home route. Use the navbar above, or the buttons below, to
-        move between Dashboard, Login, and Signup — all rendered client-side
-        with react-router-dom.
+
+      <p style={{ color: "#94a3b8", fontSize: "16px", maxWidth: "500px", margin: "0 auto 30px auto" }}>
+        This app uses React Router DOM to switch between pages without reloading.
+        Click the links in the navbar or the buttons below to try it out.
       </p>
 
-      <div className="flex flex-wrap gap-4 justify-center pt-2">
+      {/* buttons to navigate - Link works like an anchor tag but doesn't reload */}
+      <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
         <Link
           to="/dashboard"
-          className="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 font-medium transition-colors shadow-lg shadow-indigo-500/20"
+          style={{
+            padding: "10px 22px",
+            backgroundColor: "#4f46e5",
+            color: "white",
+            borderRadius: "8px",
+            textDecoration: "none",
+            fontWeight: "600",
+          }}
         >
           Go to Dashboard
         </Link>
+
         <Link
           to="/signup"
-          className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 font-medium transition-colors border border-slate-700"
+          style={{
+            padding: "10px 22px",
+            backgroundColor: "#1e293b",
+            color: "white",
+            borderRadius: "8px",
+            textDecoration: "none",
+            border: "1px solid #334155",
+          }}
         >
-          Create an account
+          Sign Up
         </Link>
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-4 pt-12 w-full">
-        {[
-          { title: "Fast", desc: "Client-side routing, no full reloads." },
-          { title: "Simple", desc: "Declarative <Routes> and <Route>." },
-          { title: "Styled", desc: "Tailwind CSS utility-first design." },
-        ].map((f) => (
-          <div
-            key={f.title}
-            className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 text-left hover:border-indigo-500/40 transition-colors"
-          >
-            <h3 className="font-semibold mb-1">{f.title}</h3>
-            <p className="text-sm text-slate-400">{f.desc}</p>
-          </div>
-        ))}
+      {/* little info section - what I learned doing this task */}
+      <div style={{ marginTop: "60px", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "16px", textAlign: "left" }}>
+        
+        <div style={{ backgroundColor: "#1e1b4b", padding: "20px", borderRadius: "12px", border: "1px solid #312e81" }}>
+          <h3 style={{ color: "white", marginBottom: "8px" }}>🔗 Link vs NavLink</h3>
+          <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+            Use Link for navigation, NavLink when you need to know if the route is active (like for a navbar).
+          </p>
+        </div>
+
+        <div style={{ backgroundColor: "#1e1b4b", padding: "20px", borderRadius: "12px", border: "1px solid #312e81" }}>
+          <h3 style={{ color: "white", marginBottom: "8px" }}>🗺️ Routes & Route</h3>
+          <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+            Routes wraps all Route elements. Each Route maps a path to a component — super simple.
+          </p>
+        </div>
+
+        <div style={{ backgroundColor: "#1e1b4b", padding: "20px", borderRadius: "12px", border: "1px solid #312e81" }}>
+          <h3 style={{ color: "white", marginBottom: "8px" }}>🧩 BrowserRouter</h3>
+          <p style={{ color: "#94a3b8", fontSize: "14px" }}>
+            BrowserRouter wraps the whole app in main.jsx — it's what makes routing work everywhere.
+          </p>
+        </div>
+
       </div>
-    </section>
+    </div>
   );
 }
